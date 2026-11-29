@@ -38,7 +38,7 @@ docker compose up -d
 Run the app:
 
 ```powershell
-uvicorn app:app --reload
+uvicorn app.main:app --reload
 ```
 
 Open http://127.0.0.1:8000 in a browser.
@@ -53,9 +53,11 @@ pytest
 
 ```
 SafariBot/
-├── app.py                  FastAPI app and routes
+├── app/
+│   ├── main.py              FastAPI app and routes
+│   └── database/
+│       └── connection.py    SQLAlchemy engine/session (PostgreSQL)
 ├── chatbot/                 Preprocessing, intent recognition, decision engine, response generation
-├── knowledge_base/          Database models and connection (PostgreSQL)
 ├── templates/               Chat UI (index.html)
 ├── static/                  CSS and JS for the chat UI
 ├── tests/                   pytest test suite
