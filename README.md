@@ -10,14 +10,16 @@ All accommodation, pricing and contact details in this repository are
 
 - **Backend:** Python 3 + FastAPI (serves the frontend's HTML/CSS/JS directly)
 - **Frontend:** HTML5 + CSS3 + vanilla JavaScript
-- **Knowledge storage:** PostgreSQL (schema added in Phase 2)
+- **Knowledge storage:** PostgreSQL, connected via SQLAlchemy + psycopg3
 - **Testing:** `pytest`
 
 ## Project status
 
-Phase 1 (project setup) only: a runnable FastAPI app, the module skeleton,
-and the chat UI shell. Intent recognition and the weighted decision engine
-are stubbed to always return the fallback response until Phase 2–5 land.
+Phase 1 (project setup) and Phase 2 (PostgreSQL connection) are done: a
+runnable FastAPI app, the module skeleton, the chat UI shell, and a verified
+connection to a local PostgreSQL database. Intent recognition and the
+weighted decision engine are still stubbed to always return the fallback
+response — that's Phase 3+ (Knowledge Base, intent scoring).
 
 ## Project structure
 
@@ -30,16 +32,16 @@ SafariBot/
 │   ├── app/
 │   │   ├── main.py              FastAPI app, routes, static/template mounting
 │   │   └── database/
-│   │       └── connection.py    SQLAlchemy engine/session (PostgreSQL)
+│   │       └── connection.py    SQLAlchemy engine/session + get_db() (PostgreSQL)
 │   ├── chatbot/                 Preprocessing, intent recognition, decision engine, response generation
-│   ├── tests/                   pytest test suite
+│   ├── tests/                   pytest test suite (includes a live DB connectivity test)
 │   ├── requirements.txt
 │   ├── .env.example
+│   ├── .env                     Real DATABASE_URL (gitignored, not committed)
 │   └── pytest.ini
 ├── frontend/
 │   ├── templates/               Chat UI (index.html)
 │   └── static/                  CSS and JS for the chat UI
-├── docker-compose.yml           Local PostgreSQL for development
 └── README.md
 ```
 
@@ -47,6 +49,26 @@ The backend serves the frontend's templates/static files directly (no
 separate frontend build step or dev server) — `backend/app/main.py`
 resolves `frontend/` by an absolute path, so it works regardless of which
 directory you run `uvicorn` from.
+
+## Database
+
+SafariBot connects to a **PostgreSQL server you run yourself** — there is no
+bundled/Dockerized database. `backend/app/database/connection.py` reads
+`DATABASE_URL` from `backend/.env` (loaded via `python-dotenv`), using a
+dedicated, non-superuser role rather than the Postgres admin account.
+
+One-time setup against your own PostgreSQL server:
+
+```sql
+CREATE USER safaribot_user WITH PASSWORD '<your own password>';
+CREATE DATABASE safaribot_db OWNER safaribot_user;
+```
+
+Then set `backend/.env` (copy `backend/.env.example` as a starting point):
+
+```
+DATABASE_URL=postgresql+psycopg://safaribot_user:<password>@localhost:5432/safaribot_db
+```
 
 ## Setup
 
@@ -58,14 +80,8 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-Start a local PostgreSQL instance (used from Phase 2 onward):
-
-```powershell
-cd C:\Projects\SafariBot
-docker compose up -d
-```
-
-Run the app (from `backend/`):
+Edit `.env` with your real database credentials (see **Database** above),
+then run the app (from `backend/`):
 
 ```powershell
 uvicorn app.main:app --reload
@@ -73,7 +89,8 @@ uvicorn app.main:app --reload
 
 Open http://127.0.0.1:8000 in a browser.
 
-Run tests (from `backend/`):
+Run tests (from `backend/`; requires the database from the **Database**
+section to be reachable, since one test verifies the live connection):
 
 ```powershell
 pytest
