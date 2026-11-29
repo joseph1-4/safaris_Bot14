@@ -2,18 +2,107 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>SafariBot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafariBot · Tourism &amp; Hotel Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-    <div id="chat-window">
-        <div id="chat-header">SafariBot</div>
-        <div id="messages"></div>
-        <form id="chat-form">
-            <input id="message-input" type="text" placeholder="Ask about rooms, prices, bookings..." autocomplete="off" />
-            <button type="submit">Send</button>
-        </form>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-compass"></i> SafariBot
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#facilities">Facilities</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <button class="chat-icon-btn" id="openChatBtn">
+            <i class="fas fa-robot"></i> AI Assistant
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Explore Tanzania with SafariBot</h1>
+            <p>Your AI concierge for rooms, rates, bookings and local tips — in English or Kiswahili, any time of day.</p>
+            <button class="btn-primary" id="heroChatBtn">Ask SafariBot <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-compass"></i>
+        </div>
+    </section>
+
+    <!-- ROOMS / SAMPLE STAYS -->
+    <h2 class="section-title">Sample <span>Stays</span></h2>
+    <p class="section-subtitle">
+        All room types, rates and photos below are sample data for demonstration
+        purposes only — not real hotel offers.
+    </p>
+    <div class="card-grid" id="rooms">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Garden Lodge">
+            <div class="card-content">
+                <h3>Garden Lodge</h3>
+                <p>Lush garden views, a private veranda, and a short walk to the pool and restaurant.</p>
+                <span class="price">$120 / night (sample)</span>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Executive Suite">
+            <div class="card-content">
+                <h3>Executive Suite</h3>
+                <p>Spacious king suite with a work desk, rain shower, and complimentary Wi-Fi.</p>
+                <span class="price">$180 / night (sample)</span>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lakeside Resort Villa">
+            <div class="card-content">
+                <h3>Lakeside Resort Villa</h3>
+                <p>Private villa at the resort's edge, with a plunge pool and sunrise lake views.</p>
+                <span class="price">$250 / night (sample)</span>
+            </div>
+        </div>
     </div>
+
+    <!-- CHATBOT WIDGET -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <h3><i class="fas fa-robot"></i> SafariBot AI Concierge</h3>
+            <button id="closeChatBtn" aria-label="Close chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="avatar"><i class="fas fa-robot"></i></div>
+                <div class="bubble">Hi! I'm SafariBot. Ask me about accommodation, room prices, reservations, destinations, facilities, transport or payments — English or Kiswahili both work.</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
+            <button id="sendMsgBtn" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="facilities-contact">
+        <div id="facilities">
+            <strong>Facilities:</strong> swimming pool &middot; restaurant &middot; Wi-Fi &middot; gym &middot; spa &middot; parking
+        </div>
+        <div id="contact" style="margin-top: 0.4rem;">
+            <strong>Contact (sample):</strong> info@safaribot.example &middot; +255 000 000 000
+        </div>
+        <p style="margin-top: 1rem;">&copy; 2026 SafariBot &middot; Tourism &amp; Hotel Assistant &middot; Sample data for demonstration only.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Rule-based AI concierge, available any time.</p>
+    </footer>
+
     <script src="/static/js/chatbot.js"></script>
 </body>
 </html>

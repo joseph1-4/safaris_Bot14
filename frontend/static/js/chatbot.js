@@ -1,28 +1,91 @@
-const form = document.getElementById("chat-form");
-const input = document.getElementById("message-input");
-const messages = document.getElementById("messages");
+(function () {
+    const chatWidget = document.getElementById("chatWidget");
+    const openChatBtn = document.getElementById("openChatBtn");
+    const heroChatBtn = document.getElementById("heroChatBtn");
+    const closeChatBtn = document.getElementById("closeChatBtn");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const sendMsgBtn = document.getElementById("sendMsgBtn");
 
-function appendMessage(text, sender) {
-    const div = document.createElement("div");
-    div.className = `message ${sender}`;
-    div.textContent = text;
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-}
+    function openChat() {
+        chatWidget.classList.remove("hidden");
+        chatInput.focus();
+    }
 
-form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
+    function closeChat() {
+        chatWidget.classList.add("hidden");
+    }
 
-    appendMessage(text, "user");
-    input.value = "";
+    openChatBtn.addEventListener("click", openChat);
+    heroChatBtn.addEventListener("click", openChat);
+    closeChatBtn.addEventListener("click", closeChat);
 
-    const response = await fetch("/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+    function addMessage(text, sender) {
+        const messageDiv = document.createElement("div");
+        messageDiv.classList.add("message", sender);
+
+        const avatarDiv = document.createElement("div");
+        avatarDiv.classList.add("avatar");
+        avatarDiv.innerHTML =
+            sender === "user" ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+
+        const bubbleDiv = document.createElement("div");
+        bubbleDiv.classList.add("bubble");
+        bubbleDiv.textContent = text;
+
+        messageDiv.appendChild(avatarDiv);
+        messageDiv.appendChild(bubbleDiv);
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return messageDiv;
+    }
+
+    function addTypingIndicator() {
+        const div = addMessage("...", "bot");
+        div.classList.add("typing");
+        return div;
+    }
+
+    async function fetchBotReply(message) {
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message }),
+        });
+        if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+        }
+        const data = await response.json();
+        return data.response;
+    }
+
+    async function sendUserMessage() {
+        const text = chatInput.value.trim();
+        if (text === "") return;
+
+        addMessage(text, "user");
+        chatInput.value = "";
+        chatInput.focus();
+        sendMsgBtn.disabled = true;
+
+        const typingIndicator = addTypingIndicator();
+        try {
+            const reply = await fetchBotReply(text);
+            typingIndicator.remove();
+            addMessage(reply, "bot");
+        } catch (error) {
+            typingIndicator.remove();
+            addMessage("Sorry, I couldn't reach SafariBot just now. Please try again.", "bot");
+        } finally {
+            sendMsgBtn.disabled = false;
+        }
+    }
+
+    sendMsgBtn.addEventListener("click", sendUserMessage);
+    chatInput.addEventListener("keypress", (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            sendUserMessage();
+        }
     });
-    const data = await response.json();
-    appendMessage(data.response, "bot");
-});
+})();
