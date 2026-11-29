@@ -84,6 +84,53 @@ body {
     transform: scale(1.02);
 }
 
+/* ---------- PENDING CONTENT NOTICE ---------- */
+.pending-banner {
+    background: #fff4e0;
+    color: #7a4e00;
+    border-bottom: 1px solid #f3d9a4;
+    padding: 0.7rem 5%;
+    font-size: 0.85rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pending-banner i {
+    color: #c98a00;
+}
+
+.placeholder-text {
+    color: #9a7b4f;
+    font-style: italic;
+}
+
+.card-img-placeholder {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: repeating-linear-gradient(
+        45deg,
+        #eef3f7,
+        #eef3f7 10px,
+        #e5edf4 10px,
+        #e5edf4 20px
+    );
+    color: #7f93a3;
+    font-size: 0.85rem;
+}
+
+.card-img-placeholder i {
+    font-size: 1.8rem;
+}
+
 /* ---------- HERO SECTION ---------- */
 .hero {
     display: flex;

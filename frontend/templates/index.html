@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafariBot · Tourism &amp; Hotel Assistant</title>
+    <title>Arusha Tourist Hotel &middot; SafariBot Concierge</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="logo">
-            <i class="fas fa-compass"></i> SafariBot
+            <i class="fas fa-hotel"></i> Arusha Tourist Hotel
         </div>
         <div class="nav-links">
             <a href="#home">Home</a>
@@ -28,11 +28,19 @@
         </button>
     </nav>
 
+    <!-- PENDING CONTENT NOTICE -->
+    <div class="pending-banner">
+        <i class="fas fa-triangle-exclamation"></i>
+        Preview build — room types, rates, facilities, photos and contact details
+        below are placeholders pending confirmation from Arusha Tourist Hotel, not
+        published information.
+    </div>
+
     <!-- HERO -->
     <section class="hero" id="home">
         <div class="hero-content">
-            <h1>Explore Tanzania with SafariBot</h1>
-            <p>Your AI concierge for rooms, rates, bookings and local tips — in English or Kiswahili, any time of day.</p>
+            <h1>Welcome to Arusha Tourist Hotel</h1>
+            <p>Your gateway to Arusha and Tanzania's northern safari circuit. Ask SafariBot, our AI concierge, about rooms, rates, bookings and local tips — in English or Kiswahili, any time of day.</p>
             <button class="btn-primary" id="heroChatBtn">Ask SafariBot <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
         </div>
         <div class="hero-image">
@@ -40,35 +48,35 @@
         </div>
     </section>
 
-    <!-- ROOMS / SAMPLE STAYS -->
-    <h2 class="section-title">Sample <span>Stays</span></h2>
+    <!-- ROOMS -->
+    <h2 class="section-title">Our <span>Rooms</span></h2>
     <p class="section-subtitle">
-        All room types, rates and photos below are sample data for demonstration
-        purposes only — not real hotel offers.
+        Room types, rates and photos below are placeholders pending confirmation
+        from Arusha Tourist Hotel — not final published details.
     </p>
     <div class="card-grid" id="rooms">
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Garden Lodge">
+            <div class="card-img-placeholder"><i class="fas fa-image"></i><span>Photo pending</span></div>
             <div class="card-content">
-                <h3>Garden Lodge</h3>
-                <p>Lush garden views, a private veranda, and a short walk to the pool and restaurant.</p>
-                <span class="price">$120 / night (sample)</span>
+                <h3 class="placeholder-text">[Room type — TBC]</h3>
+                <p class="placeholder-text">[Description pending confirmation from the hotel.]</p>
+                <span class="price placeholder-text">[Rate — TBC] / night</span>
             </div>
         </div>
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Executive Suite">
+            <div class="card-img-placeholder"><i class="fas fa-image"></i><span>Photo pending</span></div>
             <div class="card-content">
-                <h3>Executive Suite</h3>
-                <p>Spacious king suite with a work desk, rain shower, and complimentary Wi-Fi.</p>
-                <span class="price">$180 / night (sample)</span>
+                <h3 class="placeholder-text">[Room type — TBC]</h3>
+                <p class="placeholder-text">[Description pending confirmation from the hotel.]</p>
+                <span class="price placeholder-text">[Rate — TBC] / night</span>
             </div>
         </div>
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lakeside Resort Villa">
+            <div class="card-img-placeholder"><i class="fas fa-image"></i><span>Photo pending</span></div>
             <div class="card-content">
-                <h3>Lakeside Resort Villa</h3>
-                <p>Private villa at the resort's edge, with a plunge pool and sunrise lake views.</p>
-                <span class="price">$250 / night (sample)</span>
+                <h3 class="placeholder-text">[Room type — TBC]</h3>
+                <p class="placeholder-text">[Description pending confirmation from the hotel.]</p>
+                <span class="price placeholder-text">[Rate — TBC] / night</span>
             </div>
         </div>
     </div>
@@ -76,13 +84,13 @@
     <!-- CHATBOT WIDGET -->
     <div class="chat-widget" id="chatWidget">
         <div class="chat-header">
-            <h3><i class="fas fa-robot"></i> SafariBot AI Concierge</h3>
+            <h3><i class="fas fa-robot"></i> Arusha Tourist Hotel &middot; SafariBot</h3>
             <button id="closeChatBtn" aria-label="Close chat"><i class="fas fa-times"></i></button>
         </div>
         <div class="chat-messages" id="chatMessages">
             <div class="message bot">
                 <div class="avatar"><i class="fas fa-robot"></i></div>
-                <div class="bubble">Hi! I'm SafariBot. Ask me about accommodation, room prices, reservations, destinations, facilities, transport or payments — English or Kiswahili both work.</div>
+                <div class="bubble">Hi! I'm SafariBot, the AI concierge for Arusha Tourist Hotel. Ask me about accommodation, room prices, reservations, destinations, facilities, transport or payments — English or Kiswahili both work.</div>
             </div>
         </div>
         <div class="chat-input-area">
@@ -94,13 +102,13 @@
     <!-- FOOTER -->
     <footer id="facilities-contact">
         <div id="facilities">
-            <strong>Facilities:</strong> swimming pool &middot; restaurant &middot; Wi-Fi &middot; gym &middot; spa &middot; parking
+            <strong>Facilities:</strong> <span class="placeholder-text">[facilities list pending confirmation from the hotel]</span>
         </div>
         <div id="contact" style="margin-top: 0.4rem;">
-            <strong>Contact (sample):</strong> info@safaribot.example &middot; +255 000 000 000
+            <strong>Contact:</strong> <span class="placeholder-text">[phone / email / address pending confirmation from the hotel]</span>
         </div>
-        <p style="margin-top: 1rem;">&copy; 2026 SafariBot &middot; Tourism &amp; Hotel Assistant &middot; Sample data for demonstration only.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Rule-based AI concierge, available any time.</p>
+        <p style="margin-top: 1rem;">&copy; 2026 Arusha Tourist Hotel &middot; Content on this page is a preview pending confirmation.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">SafariBot is a rule-based AI concierge, available any time.</p>
     </footer>
 
     <script src="/static/js/chatbot.js"></script>

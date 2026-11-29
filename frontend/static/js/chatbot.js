@@ -75,7 +75,7 @@
             addMessage(reply, "bot");
         } catch (error) {
             typingIndicator.remove();
-            addMessage("Sorry, I couldn't reach SafariBot just now. Please try again.", "bot");
+            addMessage("Sorry, I couldn't reach the concierge just now. Please try again.", "bot");
         } finally {
             sendMsgBtn.disabled = false;
         }

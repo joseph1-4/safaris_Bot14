@@ -15,9 +15,12 @@ All accommodation, pricing and contact details in this repository are
 
 ## Project status
 
-Phases 1-6 are done: project setup, PostgreSQL connection, the Knowledge
+Phases 1-7 are done: project setup, PostgreSQL connection, the Knowledge
 Base and its Phase 3B bilingual vocabulary enhancement, Intent Recognition,
-the weighted Decision Engine, and Phase 6 (Testing, QA and Hardening).
+the weighted Decision Engine, Phase 6 (Testing, QA and Hardening), and
+Phase 7 (public site skeleton for **Arusha Tourist Hotel**, branded but
+still carrying placeholder room/facility/contact content -- see
+**Phase 7 status** below before treating anything on the page as real).
 `/chat` loads the active keyword vocabulary from PostgreSQL on every
 request, finds every keyword/phrase present in the message, sums each
 matched intent's keyword weights, and returns the response of whichever
@@ -178,3 +181,32 @@ check). Run just these with:
 ```powershell
 pytest tests/test_api_validation.py tests/test_api_reliability.py tests/test_rate_limiting.py tests/test_edge_cases.py
 ```
+
+## Phase 7 status: Arusha Tourist Hotel public site
+
+`frontend/` is now branded for **Arusha Tourist Hotel** rather than generic
+SafariBot copy, with the floating chat widget repositioned as the hotel's
+AI concierge. No backend code changed in this phase -- `/chat`'s contract,
+validation, rate limiting and error handling are exactly as Phase 6 left
+them.
+
+**Everything about rooms, rates, facilities, photos and contact details on
+the page is an explicit, visually-marked placeholder** (an amber notice
+banner, `[bracketed TBC]` text, and striped "Photo pending" boxes instead
+of real or stock photography) -- not invented specifics presented as fact.
+These need the real hotel's confirmed details before this can be called a
+finished public site:
+
+- Real room types, descriptions and rates
+- Real facilities list
+- Real contact details (phone, email, address)
+- Real photos, or explicit sign-off to use clearly-labeled stock imagery
+
+One known content mismatch, not yet addressed: the chatbot's actual
+answers (`app/database/seed.py`'s seeded responses, e.g. "Our **sample**
+room prices depend on the selected room category.") still use the
+generic placeholder wording from the original SafariBot demo knowledge
+base and don't mention Arusha Tourist Hotel by name. Updating those
+requires approval, since Phase 3B's constraints require sign-off before
+changing seeded responses -- flagging here rather than changing it
+unprompted.
