@@ -15,14 +15,16 @@ All accommodation, pricing and contact details in this repository are
 
 ## Project status
 
-Phases 1-5 are done: project setup, PostgreSQL connection, the Knowledge
+Phases 1-6 are done: project setup, PostgreSQL connection, the Knowledge
 Base and its Phase 3B bilingual vocabulary enhancement, Intent Recognition,
-and now the weighted Decision Engine. `/chat` loads the active keyword
-vocabulary from PostgreSQL on every request, finds every keyword/phrase
-present in the message, sums each matched intent's keyword weights, and
-returns the response of whichever intent scored highest. If nothing
-matched, or two or more intents are genuinely tied for the top score,
-it returns the fallback response rather than guessing.
+the weighted Decision Engine, and Phase 6 (Testing, QA and Hardening).
+`/chat` loads the active keyword vocabulary from PostgreSQL on every
+request, finds every keyword/phrase present in the message, sums each
+matched intent's keyword weights, and returns the response of whichever
+intent scored highest. If nothing matched, or two or more intents are
+genuinely tied for the top score, it returns the fallback response rather
+than guessing. See **Reliability & limits** below for Phase 6's input
+validation, error handling and rate limiting.
 
 ## Project structure
 
@@ -34,6 +36,8 @@ SafariBot/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              FastAPI app, routes, static/template mounting
+│   │   ├── config.py            MAX_MESSAGE_LENGTH / rate-limit settings (env-configurable)
+│   │   ├── rate_limit.py         Per-client in-memory request limiter
 │   │   └── database/
 │   │       ├── connection.py    SQLAlchemy engine/session + get_db() (PostgreSQL)
 │   │       ├── models.py        Intent / Keyword ORM models
@@ -135,4 +139,42 @@ section to be reachable, since one test verifies the live connection):
 
 ```powershell
 pytest
+```
+
+## Reliability & limits
+
+Phase 6 hardened `/chat` against bad input, backend failures and abusive
+traffic, without changing the 10 intents, their codes, or scoring behaviour.
+All three limits below are read from `backend/.env` (defaults shown; see
+`.env.example`) so they can be tuned per-deployment without a code change:
+
+| Setting | Default | Behaviour when exceeded |
+|---|---|---|
+| `MAX_MESSAGE_LENGTH` | 500 chars | `422` — message too long |
+| (built-in) | — | `422` — empty or whitespace-only message |
+| `RATE_LIMIT_MAX_REQUESTS` / `RATE_LIMIT_WINDOW_SECONDS` | 20 per 60s, per client IP | `429` once the window's limit is hit |
+
+The rate limiter (`app/rate_limit.py`) is a small in-memory, per-process
+dict rather than a third-party package (e.g. `slowapi`) — this app runs as
+a single process with no shared cache, so that's the correct scope for
+what's actually deployed; it would need revisiting before running more
+than one worker process.
+
+If the database is unreachable, `/chat` returns `503` with a generic
+message; any other unexpected server error returns a generic `500`.
+Neither ever includes exception text, query details, or `DATABASE_URL` in
+the response — verified in `tests/test_api_reliability.py` by overriding
+the database dependency to fail, rather than by actually stopping
+Postgres.
+
+Test coverage added in this phase: `test_api_validation.py` (empty/
+whitespace/oversized/malformed messages), `test_api_reliability.py` (DB
+failure and unexpected-exception responses), `test_rate_limiting.py`
+(within-limit, over-limit, and window-reset behaviour), and
+`test_edge_cases.py` (very long input, numeric/symbolic-only input, a
+message matching nearly every intent at once, and a basic response-time
+check). Run just these with:
+
+```powershell
+pytest tests/test_api_validation.py tests/test_api_reliability.py tests/test_rate_limiting.py tests/test_edge_cases.py
 ```
