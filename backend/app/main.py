@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
@@ -6,9 +8,12 @@ from pydantic import BaseModel
 
 from chatbot.response_generator import generate_response
 
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+FRONTEND_DIR = REPO_ROOT / "frontend"
+
 app = FastAPI(title="SafariBot")
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR / "static"), name="static")
+templates = Jinja2Templates(directory=FRONTEND_DIR / "templates")
 
 
 class ChatMessage(BaseModel):
