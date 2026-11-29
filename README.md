@@ -15,11 +15,12 @@ All accommodation, pricing and contact details in this repository are
 
 ## Project status
 
-Phase 1 (project setup) and Phase 2 (PostgreSQL connection) are done: a
-runnable FastAPI app, the module skeleton, the chat UI shell, and a verified
-connection to a local PostgreSQL database. Intent recognition and the
-weighted decision engine are still stubbed to always return the fallback
-response — that's Phase 3+ (Knowledge Base, intent scoring).
+Phase 1 (project setup), Phase 2 (PostgreSQL connection) and Phase 3
+(Knowledge Base) are done: a runnable FastAPI app, a verified database
+connection, and the 10 intents from the spec (with weighted keywords and
+responses) seeded into PostgreSQL. Intent recognition and the weighted
+decision engine still don't read from the knowledge base yet and always
+return the fallback response — that's Phase 4/5.
 
 ## Project structure
 
@@ -32,7 +33,10 @@ SafariBot/
 │   ├── app/
 │   │   ├── main.py              FastAPI app, routes, static/template mounting
 │   │   └── database/
-│   │       └── connection.py    SQLAlchemy engine/session + get_db() (PostgreSQL)
+│   │       ├── connection.py    SQLAlchemy engine/session + get_db() (PostgreSQL)
+│   │       ├── models.py        Intent / Keyword ORM models
+│   │       ├── seed.py          The 10 intents + weighted keywords + responses
+│   │       └── queries.py       get_all_intents() for the decision engine
 │   ├── chatbot/                 Preprocessing, intent recognition, decision engine, response generation
 │   ├── tests/                   pytest test suite (includes a live DB connectivity test)
 │   ├── requirements.txt
@@ -69,6 +73,23 @@ Then set `backend/.env` (copy `backend/.env.example` as a starting point):
 ```
 DATABASE_URL=postgresql+psycopg://safaribot_user:<password>@localhost:5432/safaribot_db
 ```
+
+## Knowledge base
+
+The 10 intents (code, name, response, weighted keywords) live in
+`backend/app/database/seed.py` as plain Python data — this is the single
+source of truth; the database tables are just where it's stored and
+queried from. Creates the tables if needed and (re)seeds them:
+
+```powershell
+python -m app.database.seed
+```
+
+Keyword weights follow the spec's own worked example: intent-specific
+keywords score higher (3), words shared across several intents (e.g.
+"hotel", "room") score lower (1). Only a few weights were given in the
+spec itself; the rest are this project's own extension of that scale and
+can be tuned once Phase 5's scoring is in use.
 
 ## Setup
 
