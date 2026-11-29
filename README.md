@@ -16,14 +16,14 @@ All accommodation, pricing and contact details in this repository are
 ## Project status
 
 Phase 1 (project setup), Phase 2 (PostgreSQL connection), Phase 3
-(Knowledge Base) and Phase 3B (Knowledge Base Enhancement) are done: a
-runnable FastAPI app, a verified database connection, and the original 10
-intents seeded into PostgreSQL with an expanded, bilingual (English /
-Kiswahili / mixed) vocabulary and the matching metadata (`normalized_text`,
-`match_type`, `language`, `is_active`) Phase 4 will read from. Intent
-recognition and the weighted decision engine still don't read from the
-knowledge base yet and always return the fallback response — that's
-Phase 4/5.
+(Knowledge Base), Phase 3B (Knowledge Base Enhancement) and Phase 4
+(Intent Recognition) are done. `/chat` now loads the active keyword
+vocabulary from PostgreSQL on every request and finds every keyword/phrase
+present in the message (token- and phrase-aware, bilingual). It does not
+yet decide between intents when more than one matches, or score by
+weight — `decision_engine.decide()` still always returns the fallback
+response regardless of what was found; turning those matches into a
+single chosen response is Phase 5.
 
 ## Project structure
 

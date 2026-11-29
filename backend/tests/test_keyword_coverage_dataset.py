@@ -1,22 +1,14 @@
-"""Phase 3B test dataset: does the Phase 3B vocabulary/normalization/schema
-actually recognize the keywords and phrases it claims to -- independently
-of intent recognition (Phase 4 isn't implemented yet, so there is no
-decide()/extract_keywords() production matcher to call here).
-
-`_keywords_hit` below is test-only scaffolding, not a production matcher:
-it exists purely to prove the Phase 3B data (normalized_text, match_type)
-is internally consistent. It deliberately checks phrases as a contiguous
-token *subsequence* rather than a raw substring-in-string, because the
-Phase 3 audit's "avoid false matches from unrestricted substring matching"
-concern is real -- `"see you" in "i see your friend"` is True even though
-no one said "see you", since "see you" is literally the first 7 characters
-of "see your". Token-subsequence matching avoids that.
+"""Bilingual keyword-recognition dataset, exercising the real Phase 4
+extract_keyword_matches() (not a test-only stand-in) against the real
+seeded vocabulary, through the same get_active_keyword_entries() the
+FastAPI /chat route uses.
 """
 
 import pytest
 
-from app.database.queries import get_all_intents
+from app.database.queries import get_active_keyword_entries
 from app.database.seed import seed_knowledge_base
+from chatbot.intent_recognition import extract_keyword_matches
 from chatbot.preprocessing import normalize
 from tests.test_knowledge_base import session  # noqa: F401 -- reuse fixture
 
@@ -25,21 +17,6 @@ from tests.test_knowledge_base import session  # noqa: F401 -- reuse fixture
 def seeded_db():
     seed_knowledge_base()
     yield
-
-
-def _keywords_hit(normalized_message: str, intents) -> set[str]:
-    tokens = normalized_message.split()
-    hit_codes = set()
-    for intent in intents:
-        for kw in intent.keywords:
-            if not kw.is_active:
-                continue
-            kw_tokens = kw.normalized_text.split()
-            n = len(kw_tokens)
-            if any(tokens[i : i + n] == kw_tokens for i in range(len(tokens) - n + 1)):
-                hit_codes.add(intent.code)
-                break
-    return hit_codes
 
 
 # (message, expected intent codes). Empty set = no intent should fire.
@@ -98,6 +75,7 @@ TEST_DATASET = [
 
 @pytest.mark.parametrize("message, expected_codes", TEST_DATASET)
 def test_keyword_coverage(session, message, expected_codes):  # noqa: F811
-    intents = get_all_intents(session)
+    keywords = get_active_keyword_entries(session)
     normalized = normalize(message)
-    assert _keywords_hit(normalized, intents) == expected_codes
+    matches = extract_keyword_matches(normalized, keywords)
+    assert {m.intent_code for m in matches} == expected_codes
