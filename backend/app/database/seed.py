@@ -1,4 +1,4 @@
-"""Phase 3 knowledge base: the 10 intents from the SafariBot spec.
+"""Phase 3 / Phase 3B knowledge base: the 10 intents from the SafariBot spec.
 
 Weights follow the spec's own worked example (Section 4.3): keywords that
 are specific to one intent score higher (3), words shared across several
@@ -6,102 +6,231 @@ intents (e.g. "hotel", "room") score lower (1), and anything in between is
 2. The spec only gave weights for a few room-pricing keywords, so the rest
 below are this project's own extension of that same scale, not something
 the spec itself specified -- tune them once Phase 5 scoring is in use.
+
+Phase 3B adds, per keyword:
+  - "language": "en" (English), "sw" (Kiswahili) or "mixed" (a common
+    code-switched expression, e.g. "bei ya room").
+  - normalized_text / match_type are derived here via the same normalize()
+    used on incoming messages, not hand-written, so they can never drift
+    from the runtime normalization rules.
+
+Deliberately not added: standalone ambiguous/generic words raised in the
+Phase 3 audit discussion ("sasa", "nafasi") that are common Kiswahili words
+with everyday meanings unrelated to tourism/hotel use -- adding them as
+free-standing keywords would create false positives. They're only used
+below inside multi-word phrases where context disambiguates them.
 """
 
 from app.database.connection import Base, SessionLocal, engine
 from app.database.models import Intent, Keyword
+from chatbot.preprocessing import normalize
 
 KNOWLEDGE_BASE = [
     {
         "code": "INT01",
         "name": "Greeting",
         "response": "Welcome to SafariBot! How can I help you?",
-        "keywords": {"habari": 3, "hello": 3, "mambo": 3, "hi": 3},
+        "keywords": {
+            "habari": {"weight": 3, "language": "sw"},
+            "hello": {"weight": 3, "language": "en"},
+            "mambo": {"weight": 3, "language": "sw"},
+            "hi": {"weight": 3, "language": "en"},
+            "good morning": {"weight": 2, "language": "en"},
+            "good afternoon": {"weight": 2, "language": "en"},
+            "good evening": {"weight": 2, "language": "en"},
+            "hujambo": {"weight": 3, "language": "sw"},
+            "shikamoo": {"weight": 2, "language": "sw"},
+            "vipi": {"weight": 2, "language": "sw"},
+        },
     },
     {
         "code": "INT02",
         "name": "Accommodation",
         "response": "We provide accommodation information and available room categories.",
-        "keywords": {"hotel": 1, "lodge": 3, "accommodation": 2, "stay": 2},
+        "keywords": {
+            "hotel": {"weight": 1, "language": "en"},
+            "lodge": {"weight": 3, "language": "en"},
+            "accommodation": {"weight": 2, "language": "en"},
+            "stay": {"weight": 2, "language": "en"},
+            "guest house": {"weight": 2, "language": "en"},
+            "guesthouse": {"weight": 2, "language": "en"},
+            "hostel": {"weight": 2, "language": "en"},
+            "resort": {"weight": 2, "language": "en"},
+            "makazi": {"weight": 2, "language": "sw"},
+            "nyumba ya wageni": {"weight": 2, "language": "sw"},
+        },
     },
     {
         "code": "INT03",
-        "name": "Room pricing",
+        "name": "Pricing Inquiry",
         "response": "Our sample room prices depend on the selected room category.",
         "keywords": {
-            "price": 3,
-            "cost": 3,
-            "how much": 3,
-            "bei": 3,
-            "gharama": 3,
-            "room": 1,
+            "price": {"weight": 3, "language": "en"},
+            "cost": {"weight": 3, "language": "en"},
+            "how much": {"weight": 3, "language": "en"},
+            "bei": {"weight": 3, "language": "sw"},
+            "gharama": {"weight": 3, "language": "sw"},
+            "room": {"weight": 1, "language": "en"},
+            "rate": {"weight": 2, "language": "en"},
+            "rates": {"weight": 2, "language": "en"},
+            "tariff": {"weight": 2, "language": "en"},
+            "charge": {"weight": 2, "language": "en"},
+            "budget": {"weight": 2, "language": "en"},
+            "per night": {"weight": 2, "language": "en"},
+            "bei gani": {"weight": 3, "language": "sw"},
+            "bei ya room": {"weight": 2, "language": "mixed"},
         },
     },
     {
         "code": "INT04",
         "name": "Reservation",
         "response": "You can contact our reservations desk to make a booking.",
-        "keywords": {"booking": 3, "reserve": 3, "reservation": 3, "book": 2},
+        "keywords": {
+            "booking": {"weight": 3, "language": "en"},
+            "reserve": {"weight": 3, "language": "en"},
+            "reservation": {"weight": 3, "language": "en"},
+            "book": {"weight": 2, "language": "en"},
+            "book a room": {"weight": 2, "language": "en"},
+            "make a reservation": {"weight": 2, "language": "en"},
+            "weka nafasi": {"weight": 3, "language": "sw"},
+            "book nafasi": {"weight": 2, "language": "mixed"},
+        },
     },
     {
         "code": "INT05",
         "name": "Destinations",
         "response": "We can provide information about nearby tourist attractions.",
-        "keywords": {"destination": 3, "attraction": 3, "tourist": 2, "visit": 1},
+        "keywords": {
+            "destination": {"weight": 3, "language": "en"},
+            "attraction": {"weight": 3, "language": "en"},
+            "tourist": {"weight": 2, "language": "en"},
+            "visit": {"weight": 1, "language": "en"},
+            "places to visit": {"weight": 2, "language": "en"},
+            "sightseeing": {"weight": 2, "language": "en"},
+            "safari": {"weight": 2, "language": "sw"},
+            "mahali pa kutembelea": {"weight": 2, "language": "sw"},
+            "kivutio": {"weight": 2, "language": "sw"},
+        },
     },
     {
         "code": "INT06",
         "name": "Facilities",
         "response": "Please check our facilities information for available services.",
         "keywords": {
-            "swimming pool": 3,
-            "wifi": 2,
-            "restaurant": 2,
-            "facilities": 1,
+            "swimming pool": {"weight": 3, "language": "en"},
+            "wifi": {"weight": 2, "language": "en"},
+            "restaurant": {"weight": 2, "language": "en"},
+            "facilities": {"weight": 1, "language": "en"},
+            "gym": {"weight": 2, "language": "en"},
+            "spa": {"weight": 2, "language": "en"},
+            "parking": {"weight": 2, "language": "en"},
+            "bar": {"weight": 2, "language": "en"},
+            "huduma": {"weight": 1, "language": "sw"},
+            "mtandao": {"weight": 2, "language": "sw"},
         },
     },
     {
         "code": "INT07",
         "name": "Transport",
         "response": "We provide information about airport transfer arrangements.",
-        "keywords": {"airport": 3, "taxi": 3, "transfer": 2, "transport": 2},
+        "keywords": {
+            "airport": {"weight": 3, "language": "en"},
+            "taxi": {"weight": 3, "language": "en"},
+            "transfer": {"weight": 2, "language": "en"},
+            "transport": {"weight": 2, "language": "en"},
+            "shuttle": {"weight": 2, "language": "en"},
+            "pick up": {"weight": 2, "language": "en"},
+            "usafiri": {"weight": 2, "language": "sw"},
+            "uwanja wa ndege": {"weight": 3, "language": "sw"},
+            "gari": {"weight": 1, "language": "sw"},
+        },
     },
     {
         "code": "INT08",
         "name": "Payment",
         "response": "Our sample payment methods include cash and mobile money.",
-        "keywords": {"payment": 3, "malipo": 3, "cash": 2, "card": 2, "pay": 2},
+        "keywords": {
+            "payment": {"weight": 3, "language": "en"},
+            "malipo": {"weight": 3, "language": "sw"},
+            "cash": {"weight": 2, "language": "en"},
+            "card": {"weight": 2, "language": "en"},
+            "pay": {"weight": 2, "language": "en"},
+            "mpesa": {"weight": 3, "language": "sw"},
+            "mobile money": {"weight": 2, "language": "en"},
+            "lipa": {"weight": 2, "language": "sw"},
+            "bill": {"weight": 2, "language": "en"},
+            "lipa kwa card": {"weight": 2, "language": "mixed"},
+        },
     },
     {
         "code": "INT09",
         "name": "Contact",
         "response": "Please refer to our sample contact information.",
-        "keywords": {"contact": 3, "phone": 3, "email": 3, "address": 2},
+        "keywords": {
+            "contact": {"weight": 3, "language": "en"},
+            "phone": {"weight": 3, "language": "en"},
+            "email": {"weight": 3, "language": "en"},
+            "address": {"weight": 2, "language": "en"},
+            "number": {"weight": 1, "language": "en"},
+            "call": {"weight": 2, "language": "en"},
+            "simu": {"weight": 3, "language": "sw"},
+            "anwani": {"weight": 2, "language": "sw"},
+            "piga simu": {"weight": 2, "language": "sw"},
+        },
     },
     {
         "code": "INT10",
         "name": "Goodbye",
         "response": "Thank you for visiting SafariBot. Have a wonderful day!",
-        "keywords": {"goodbye": 3, "kwaheri": 3, "bye": 2, "see you": 2},
+        "keywords": {
+            "goodbye": {"weight": 3, "language": "en"},
+            "kwaheri": {"weight": 3, "language": "sw"},
+            "bye": {"weight": 2, "language": "en"},
+            "see you": {"weight": 2, "language": "en"},
+            "thank you": {"weight": 2, "language": "en"},
+            "thanks": {"weight": 2, "language": "en"},
+            "asante": {"weight": 2, "language": "sw"},
+            "asante sana": {"weight": 2, "language": "sw"},
+            "baadaye": {"weight": 2, "language": "sw"},
+        },
     },
 ]
 
 
 def seed_knowledge_base() -> None:
+    """Upsert the knowledge base by intent code / keyword text.
+
+    Deliberately not delete-all-then-reinsert: upserting preserves each
+    existing Intent and Keyword row (same database id) across repeated
+    runs, which is required for INT03's rename to keep its existing id
+    and relationships, and means re-running this to add vocabulary never
+    touches rows it isn't changing.
+    """
     Base.metadata.create_all(bind=engine)
     session = SessionLocal()
     try:
-        session.query(Keyword).delete()
-        session.query(Intent).delete()
         for entry in KNOWLEDGE_BASE:
-            intent = Intent(
-                code=entry["code"], name=entry["name"], response=entry["response"]
-            )
-            intent.keywords = [
-                Keyword(text=text, weight=weight)
-                for text, weight in entry["keywords"].items()
-            ]
-            session.add(intent)
+            intent = session.query(Intent).filter_by(code=entry["code"]).one_or_none()
+            if intent is None:
+                intent = Intent(code=entry["code"], name=entry["name"], response=entry["response"])
+                session.add(intent)
+            else:
+                intent.name = entry["name"]
+                intent.response = entry["response"]
+
+            existing_keywords = {kw.text: kw for kw in intent.keywords}
+            for text, meta in entry["keywords"].items():
+                normalized = normalize(text)
+                match_type = "phrase" if " " in normalized else "token"
+                keyword = existing_keywords.get(text)
+                if keyword is None:
+                    keyword = Keyword(text=text)
+                    intent.keywords.append(keyword)
+                keyword.weight = meta["weight"]
+                keyword.language = meta["language"]
+                keyword.normalized_text = normalized
+                keyword.match_type = match_type
+                keyword.is_active = True
         session.commit()
     finally:
         session.close()
@@ -109,4 +238,5 @@ def seed_knowledge_base() -> None:
 
 if __name__ == "__main__":
     seed_knowledge_base()
-    print(f"Seeded {len(KNOWLEDGE_BASE)} intents.")
+    total_keywords = sum(len(entry["keywords"]) for entry in KNOWLEDGE_BASE)
+    print(f"Seeded {len(KNOWLEDGE_BASE)} intents, {total_keywords} keywords.")

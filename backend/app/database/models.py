@@ -1,4 +1,12 @@
-from sqlalchemy import Column, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    Boolean,
+    Column,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import relationship
 
 from app.database.connection import Base
@@ -25,5 +33,10 @@ class Keyword(Base):
     intent_id = Column(Integer, ForeignKey("intents.id"), nullable=False)
     text = Column(String(50), nullable=False)
     weight = Column(Integer, nullable=False, default=1)
+    # Phase 3B additions -- additive only, see migrate_phase3b.py.
+    normalized_text = Column(String(50), nullable=False)
+    match_type = Column(String(10), nullable=False, default="token")
+    language = Column(String(10), nullable=False, default="en")
+    is_active = Column(Boolean, nullable=False, default=True)
 
     intent = relationship("Intent", back_populates="keywords")

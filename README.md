@@ -15,12 +15,15 @@ All accommodation, pricing and contact details in this repository are
 
 ## Project status
 
-Phase 1 (project setup), Phase 2 (PostgreSQL connection) and Phase 3
-(Knowledge Base) are done: a runnable FastAPI app, a verified database
-connection, and the 10 intents from the spec (with weighted keywords and
-responses) seeded into PostgreSQL. Intent recognition and the weighted
-decision engine still don't read from the knowledge base yet and always
-return the fallback response — that's Phase 4/5.
+Phase 1 (project setup), Phase 2 (PostgreSQL connection), Phase 3
+(Knowledge Base) and Phase 3B (Knowledge Base Enhancement) are done: a
+runnable FastAPI app, a verified database connection, and the original 10
+intents seeded into PostgreSQL with an expanded, bilingual (English /
+Kiswahili / mixed) vocabulary and the matching metadata (`normalized_text`,
+`match_type`, `language`, `is_active`) Phase 4 will read from. Intent
+recognition and the weighted decision engine still don't read from the
+knowledge base yet and always return the fallback response — that's
+Phase 4/5.
 
 ## Project structure
 
@@ -35,7 +38,8 @@ SafariBot/
 │   │   └── database/
 │   │       ├── connection.py    SQLAlchemy engine/session + get_db() (PostgreSQL)
 │   │       ├── models.py        Intent / Keyword ORM models
-│   │       ├── seed.py          The 10 intents + weighted keywords + responses
+│   │       ├── seed.py          The 10 intents + weighted, bilingual keywords + responses
+│   │       ├── migrate_phase3b.py  Additive migration: keyword matching metadata
 │   │       └── queries.py       get_all_intents() for the decision engine
 │   ├── chatbot/                 Preprocessing, intent recognition, decision engine, response generation
 │   ├── tests/                   pytest test suite (includes a live DB connectivity test)
@@ -76,10 +80,13 @@ DATABASE_URL=postgresql+psycopg://safaribot_user:<password>@localhost:5432/safar
 
 ## Knowledge base
 
-The 10 intents (code, name, response, weighted keywords) live in
-`backend/app/database/seed.py` as plain Python data — this is the single
-source of truth; the database tables are just where it's stored and
-queried from. Creates the tables if needed and (re)seeds them:
+The 10 intents (code, name, response, weighted, bilingual keywords) live
+in `backend/app/database/seed.py` as plain Python data — this is the
+single source of truth; the database tables are just where it's stored and
+queried from. Creates the tables if needed and upserts them by intent
+`code` / keyword `text` (safe to run repeatedly — it updates existing rows
+in place rather than deleting and recreating them, so ids and relationships
+survive a reseed):
 
 ```powershell
 python -m app.database.seed
@@ -90,6 +97,18 @@ keywords score higher (3), words shared across several intents (e.g.
 "hotel", "room") score lower (1). Only a few weights were given in the
 spec itself; the rest are this project's own extension of that scale and
 can be tuned once Phase 5's scoring is in use.
+
+Each keyword also carries (added in Phase 3B, additive migration in
+`migrate_phase3b.py`, run once against an existing database before
+reseeding with the expanded vocabulary):
+
+- `normalized_text` / `match_type` ("token" or "phrase") — precomputed
+  with the same `normalize()` used on incoming messages, so Phase 4 can
+  match single words and multi-word phrases ("how much", "swimming pool")
+  the same way.
+- `language` ("en", "sw" or "mixed") — English, Kiswahili, or a common
+  code-switched expression like "bei ya room".
+- `is_active` — lets a keyword be retired without deleting its row.
 
 ## Setup
 
