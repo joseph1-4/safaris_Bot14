@@ -17,6 +17,7 @@ def get_active_keyword_entries(session: Session) -> list[KeywordEntry]:
             text=keyword.text,
             normalized_text=keyword.normalized_text,
             weight=keyword.weight,
+            intent_response=intent.response,
         )
         for intent in get_all_intents(session)
         for keyword in intent.keywords

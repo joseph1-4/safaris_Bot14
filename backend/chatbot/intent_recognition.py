@@ -18,6 +18,7 @@ class KeywordEntry:
     text: str
     normalized_text: str
     weight: int
+    intent_response: str
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,7 @@ class KeywordMatch:
     intent_code: str
     keyword_text: str
     weight: int
+    intent_response: str
 
 
 def extract_keywords(normalized_text: str) -> list[str]:
@@ -53,6 +55,7 @@ def extract_keyword_matches(
                     intent_code=entry.intent_code,
                     keyword_text=entry.text,
                     weight=entry.weight,
+                    intent_response=entry.intent_response,
                 )
             )
     return matches

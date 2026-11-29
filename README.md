@@ -15,15 +15,14 @@ All accommodation, pricing and contact details in this repository are
 
 ## Project status
 
-Phase 1 (project setup), Phase 2 (PostgreSQL connection), Phase 3
-(Knowledge Base), Phase 3B (Knowledge Base Enhancement) and Phase 4
-(Intent Recognition) are done. `/chat` now loads the active keyword
-vocabulary from PostgreSQL on every request and finds every keyword/phrase
-present in the message (token- and phrase-aware, bilingual). It does not
-yet decide between intents when more than one matches, or score by
-weight — `decision_engine.decide()` still always returns the fallback
-response regardless of what was found; turning those matches into a
-single chosen response is Phase 5.
+Phases 1-5 are done: project setup, PostgreSQL connection, the Knowledge
+Base and its Phase 3B bilingual vocabulary enhancement, Intent Recognition,
+and now the weighted Decision Engine. `/chat` loads the active keyword
+vocabulary from PostgreSQL on every request, finds every keyword/phrase
+present in the message, sums each matched intent's keyword weights, and
+returns the response of whichever intent scored highest. If nothing
+matched, or two or more intents are genuinely tied for the top score,
+it returns the fallback response rather than guessing.
 
 ## Project structure
 
@@ -95,8 +94,10 @@ python -m app.database.seed
 Keyword weights follow the spec's own worked example: intent-specific
 keywords score higher (3), words shared across several intents (e.g.
 "hotel", "room") score lower (1). Only a few weights were given in the
-spec itself; the rest are this project's own extension of that scale and
-can be tuned once Phase 5's scoring is in use.
+spec itself; the rest are this project's own extension of that scale.
+These weights are what `chatbot/decision_engine.py`'s Phase 5 scoring now
+sums per intent, so tuning a weight directly changes how messages
+containing that keyword are decided.
 
 Each keyword also carries (added in Phase 3B, additive migration in
 `migrate_phase3b.py`, run once against an existing database before
