@@ -68,8 +68,9 @@ TEST_DATASET = [
     # --- negative: guards against false positives ---
     # "see you" must not fire on "see your" (no unrestricted substring match)
     ("I will see your friend tomorrow", set()),
-    # keyword is singular "attraction"; no stemming/plural matching yet
-    ("What attractions do you have?", set()),
+    # Phase 8A: "attractions" is corrected to the seeded singular
+    # "attraction" by the curated plural map (see test_plural_normalization.py).
+    ("What attractions do you have?", {"INT05"}),
 ]
 
 

@@ -16,17 +16,19 @@ repository are invented for this individual project/showcase.
 
 ## Project status
 
-Phases 1-7 are done: project setup, PostgreSQL connection, the Knowledge
+Phases 1-8A are done: project setup, PostgreSQL connection, the Knowledge
 Base and its Phase 3B bilingual vocabulary enhancement, Intent Recognition,
-the weighted Decision Engine, Phase 6 (Testing, QA and Hardening), and
-Phase 7 (a complete public site for the fictional **Arusha Tourist Hotel**
--- see **Phase 7 status** below). `/chat` loads the active keyword vocabulary from PostgreSQL on every
-request, finds every keyword/phrase present in the message, sums each
-matched intent's keyword weights, and returns the response of whichever
-intent scored highest. If nothing matched, or two or more intents are
-genuinely tied for the top score, it returns the fallback response rather
-than guessing. See **Reliability & limits** below for Phase 6's input
-validation, error handling and rate limiting.
+the weighted Decision Engine, Phase 6 (Testing, QA and Hardening), Phase 7
+(a complete public site for the fictional **Arusha Tourist Hotel** -- see
+**Phase 7 status** below), and Phase 8A (controlled plural/alternate-form
+normalization -- see **Phase 8A status** below). `/chat` loads the active
+keyword vocabulary from PostgreSQL on every request, finds every keyword/
+phrase present in the message, sums each matched intent's keyword weights,
+and returns the response of whichever intent scored highest. If nothing
+matched, or two or more intents are genuinely tied for the top score, it
+returns the fallback response rather than guessing. See **Reliability &
+limits** below for Phase 6's input validation, error handling and rate
+limiting.
 
 ## Project structure
 
@@ -209,3 +211,38 @@ checks, and all 10 intents were live-tested through `/chat`).
 If this project is ever repurposed for an actual hotel, every invented
 value above (room types/rates, facilities, contact details, photos)
 would need replacing with that business's real, confirmed information.
+
+## Phase 8A status: controlled plural/alternate-form normalization
+
+A guest shouldn't need to know the exact singular/plural form seeded in
+the knowledge base -- "What attractions are nearby?" should work the same
+as "What attraction is nearby?". `chatbot/preprocessing.py` now has a
+second curated word map, `_PLURAL_CORRECTIONS`, applied alongside the
+existing misspelling map:
+
+- Deliberately **not** a general stemmer: every entry is a specific,
+  reviewed word pair tied to an existing keyword (e.g. `"attractions" ->
+  "attraction"`), so it can never merge two unrelated words together --
+  the risk with a blanket "strip trailing s" rule, which would also
+  corrupt an already-correct singular like `"address"` into `"addres"`.
+- Covers both directions: most entries are plural-guest-word ->
+  singular-keyword, but `"facility" -> "facilities"` goes the other way,
+  since that keyword is itself seeded in its plural form.
+- One Kiswahili entry (`"hoteli" -> "hotel"`), added because it's a
+  well-known, verifiable loanword -- not a guess at Bantu plural
+  morphology, which this phase deliberately didn't attempt beyond that.
+- `chatbot/response_generator.py` now logs (at DEBUG level) the original
+  message alongside the normalized form and matched intents on every
+  request, so a future recognition gap can be diagnosed from logs instead
+  of having to reproduce it first.
+
+Intent codes, keyword weights and the scoring algorithm are completely
+untouched. New test coverage: `tests/test_plural_normalization.py` (7
+singular/plural/Kiswahili pairs, checked both for matching the same
+intent and producing the identical final response, plus an explicit
+false-positive guard using an unrelated word that happens to end in "s"),
+plus new unit tests in `tests/test_preprocessing.py`. The previously
+documented "attractions" limitation in
+`tests/test_keyword_coverage_dataset.py` is now asserted as fixed rather
+than as a known gap. All 121 tests pass (up from 101), and the fix was
+verified live through both `/chat` directly and the browser widget.
