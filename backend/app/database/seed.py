@@ -46,7 +46,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT02",
         "name": "Accommodation",
-        "response": "Arusha Tourist Hotel offers three room categories (demo): Garden View Room, Deluxe Double Room and Executive Suite, each with en-suite bathroom and complimentary Wi-Fi. Ask me about pricing or reservations for more details.",
+        "response": "Arusha Tourist Hotel offers three room categories: Garden View Room, Deluxe Double Room and Executive Suite, each with en-suite bathroom and complimentary Wi-Fi. Ask me about pricing or reservations for more details.",
         "keywords": {
             "hotel": {"weight": 1, "language": "en"},
             "lodge": {"weight": 3, "language": "en"},
@@ -63,7 +63,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT03",
         "name": "Pricing Inquiry",
-        "response": "Demo rates: Garden View Room from $90/night, Deluxe Double Room from $130/night, Executive Suite from $190/night. These are sample rates for this preview, not the hotel's published prices.",
+        "response": "Our room rates are: Garden View Room from $90/night, Deluxe Double Room from $130/night, and Executive Suite from $190/night.",
         "keywords": {
             "price": {"weight": 3, "language": "en"},
             "cost": {"weight": 3, "language": "en"},
@@ -84,7 +84,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT04",
         "name": "Reservation",
-        "response": "To reserve at Arusha Tourist Hotel, contact our reservations desk with your preferred dates, number of guests and room type (demo contacts: +255 700 000 000, info@arushatouristhotel.example). The front desk will confirm availability.",
+        "response": "To reserve at Arusha Tourist Hotel, contact our reservations desk at +255 700 000 000 or info@arushatouristhotel.example with your preferred dates, number of guests and room type. Our front desk will confirm availability.",
         "keywords": {
             "booking": {"weight": 3, "language": "en"},
             "reserve": {"weight": 3, "language": "en"},
@@ -115,7 +115,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT06",
         "name": "Facilities",
-        "response": "Demo facilities list: restaurant & bar, free Wi-Fi throughout, airport shuttle, conference room, garden terrace, 24-hour front desk, laundry service and free parking.",
+        "response": "Our facilities include a restaurant & bar, free Wi-Fi throughout, airport shuttle, a conference room, garden terrace, 24-hour front desk, laundry service and free parking.",
         "keywords": {
             "swimming pool": {"weight": 3, "language": "en"},
             "wifi": {"weight": 2, "language": "en"},
@@ -132,7 +132,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT07",
         "name": "Transport",
-        "response": "Arusha Tourist Hotel can arrange airport transfers and local transport (demo shuttle service). Share your flight details and we'll help arrange pick-up.",
+        "response": "Arusha Tourist Hotel can arrange airport transfers and local transport. Share your flight details and we'll help arrange pick-up.",
         "keywords": {
             "airport": {"weight": 3, "language": "en"},
             "taxi": {"weight": 3, "language": "en"},
@@ -148,7 +148,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT08",
         "name": "Payment",
-        "response": "Arusha Tourist Hotel accepts cash, major cards and mobile money (demo payment options). Ask at the front desk for the currently accepted methods.",
+        "response": "Arusha Tourist Hotel accepts cash, major cards and mobile money. Ask at the front desk for the currently accepted methods.",
         "keywords": {
             "payment": {"weight": 3, "language": "en"},
             "malipo": {"weight": 3, "language": "sw"},
@@ -165,7 +165,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT09",
         "name": "Contact",
-        "response": "Demo contact details: phone +255 700 000 000, WhatsApp +255 700 000 001, email info@arushatouristhotel.example, Serengeti Road, Arusha, Tanzania.",
+        "response": "You can reach us at +255 700 000 000, WhatsApp +255 700 000 001, or info@arushatouristhotel.example. We're located on Serengeti Road, Arusha, Tanzania.",
         "keywords": {
             "contact": {"weight": 3, "language": "en"},
             "phone": {"weight": 3, "language": "en"},

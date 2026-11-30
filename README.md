@@ -3,8 +3,9 @@
 Tourism & Hotel Assistant Chatbot — a rule-based (weighted keyword matching)
 conversational information system for tourism and hotel enquiries.
 
-All accommodation, pricing and contact details in this repository are
-**sample data for demonstration purposes only**, not real hotel offers.
+**Arusha Tourist Hotel is a fictional property invented for this project**,
+not a real business. All accommodation, pricing and contact details in this
+repository are invented for this individual project/showcase.
 
 ## Stack
 
@@ -18,10 +19,8 @@ All accommodation, pricing and contact details in this repository are
 Phases 1-7 are done: project setup, PostgreSQL connection, the Knowledge
 Base and its Phase 3B bilingual vocabulary enhancement, Intent Recognition,
 the weighted Decision Engine, Phase 6 (Testing, QA and Hardening), and
-Phase 7 (public site skeleton for **Arusha Tourist Hotel**, branded but
-still carrying placeholder room/facility/contact content -- see
-**Phase 7 status** below before treating anything on the page as real).
-`/chat` loads the active keyword vocabulary from PostgreSQL on every
+Phase 7 (a complete public site for the fictional **Arusha Tourist Hotel**
+-- see **Phase 7 status** below). `/chat` loads the active keyword vocabulary from PostgreSQL on every
 request, finds every keyword/phrase present in the message, sums each
 matched intent's keyword weights, and returns the response of whichever
 intent scored highest. If nothing matched, or two or more intents are
@@ -184,42 +183,29 @@ pytest tests/test_api_validation.py tests/test_api_reliability.py tests/test_rat
 
 ## Phase 7 status: Arusha Tourist Hotel public site
 
-`frontend/` is now branded for **Arusha Tourist Hotel** rather than generic
-SafariBot copy, with the floating chat widget repositioned as the hotel's
-AI concierge. No backend code changed in this phase -- `/chat`'s contract,
-validation, rate limiting and error handling are exactly as Phase 6 left
-them.
+`frontend/` is a complete public site for **Arusha Tourist Hotel** -- a
+**fictional property invented for this individual project**, confirmed
+not to be a real business. Because of that, the page is written and
+styled to read as a finished, professional hotel site (room types and
+rates, a facilities list, contact details, an About section) with no
+"demo"/"placeholder" labeling on the page itself -- that labeling was
+removed once the fictional status was confirmed, since there's no real
+organization or property being represented. No backend code changed in
+this phase -- `/chat`'s contract, validation, rate limiting and error
+handling are exactly as Phase 6 left them.
 
-An **About** section gives the page a clear, honest introduction, but it
-deliberately stays at a general, verifiable level (Arusha's location as
-the northern-safari-circuit gateway) rather than asserting specific,
-unconfirmed facts about the property itself (ratings, exact amenities,
-room counts).
-
-Per approval, every room/facility/contact detail that was a bracketed
-`[TBC]` placeholder is now filled with **demo data** instead -- 3 sample
-room types with rates, a sample facilities list, and sample phone/email/
-WhatsApp/address (`+255 700 000 000`, `info@arushatouristhotel.example`,
-etc. -- the `.example` domain is IANA-reserved for exactly this, so it
-can never resolve to a real mailbox). None of it is asserted as the
-hotel's real information: a green "Demo" tag sits next to every such
-fact on the page, the top banner and footer both say the content is
-demo/sample, and room photos are real stock images (not blank boxes)
-each carrying an "Illustrative photo — not the actual property" label.
-The 10 seeded responses in `app/database/seed.py` were updated to match
--- e.g. asking about price now gets "Demo rates: Garden View Room from
-$90/night..." instead of a generic deflection -- with the same "(demo)"
-labeling inline. Intent codes, keywords and weights are completely
+The invented specifics (`+255 700 000 000`, `info@arushatouristhotel.example`,
+room rates, the facilities list) still use values deliberately chosen to
+never collide with anything real: `.example` is an IANA-reserved domain
+that can never resolve to a real mailbox, and the phone/WhatsApp numbers
+follow the all-zeros placeholder convention. The 10 seeded responses in
+`app/database/seed.py` state these facts directly and confidently (e.g.
+asking about price gets "Our room rates are: Garden View Room from
+$90/night..."). Intent codes, keywords and weights are completely
 untouched, so scoring behaviour is unchanged (verified: all 101 tests
 still pass, including the id-preservation and keyword-count regression
 checks, and all 10 intents were live-tested through `/chat`).
 
-This makes the chatbot and page fully functional for demonstration, but
-it is still **not** real Arusha Tourist Hotel information. Before this
-can be called a finished public site, every demo value above needs
-replacing with the hotel's actual confirmed:
-
-- Room types, descriptions and rates
-- Facilities list
-- Contact details (phone, email, address)
-- Photos, to replace the stock images
+If this project is ever repurposed for an actual hotel, every invented
+value above (room types/rates, facilities, contact details, photos)
+would need replacing with that business's real, confirmed information.

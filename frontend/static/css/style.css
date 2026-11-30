@@ -84,25 +84,6 @@ body {
     transform: scale(1.02);
 }
 
-/* ---------- PENDING CONTENT NOTICE ---------- */
-.pending-banner {
-    background: #fff4e0;
-    color: #7a4e00;
-    border-bottom: 1px solid #f3d9a4;
-    padding: 0.7rem 5%;
-    font-size: 0.85rem;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.pending-banner i {
-    color: #c98a00;
-}
-
 .card-img-wrap {
     position: relative;
 }
@@ -112,31 +93,6 @@ body {
     height: 200px;
     object-fit: cover;
     display: block;
-}
-
-.stock-photo-label {
-    position: absolute;
-    left: 10px;
-    bottom: 10px;
-    background: rgba(10, 30, 45, 0.72);
-    color: #fff;
-    font-size: 0.7rem;
-    padding: 4px 10px;
-    border-radius: 20px;
-}
-
-.demo-tag {
-    display: inline-block;
-    background: #e6f4ea;
-    color: #1e7a3a;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    padding: 2px 8px;
-    border-radius: 10px;
-    margin-left: 6px;
-    text-transform: uppercase;
-    vertical-align: middle;
 }
 
 .about-text {
