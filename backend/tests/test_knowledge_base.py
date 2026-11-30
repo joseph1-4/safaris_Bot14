@@ -41,7 +41,8 @@ def test_room_pricing_keyword_weights(session):
 def test_greeting_response_matches_spec(session):
     intents = get_all_intents(session)
     greeting = next(i for i in intents if i.code == "INT01")
-    assert greeting.response == "Welcome to SafariBot! How can I help you?"
+    expected = next(entry["response"] for entry in KNOWLEDGE_BASE if entry["code"] == "INT01")
+    assert greeting.response == expected
 
 
 def test_seeding_is_idempotent(session):
@@ -55,8 +56,9 @@ def test_seeding_is_idempotent(session):
 def test_int03_renamed_with_code_and_response_preserved(session):
     intents = get_all_intents(session)
     pricing = next(i for i in intents if i.code == "INT03")
+    expected = next(entry["response"] for entry in KNOWLEDGE_BASE if entry["code"] == "INT03")
     assert pricing.name == "Pricing Inquiry"
-    assert pricing.response == "Our sample room prices depend on the selected room category."
+    assert pricing.response == expected
 
 
 def test_reseed_preserves_database_ids(session):

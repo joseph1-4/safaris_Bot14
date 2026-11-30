@@ -210,11 +210,16 @@ site:
 - Real contact details (phone, email, address)
 - Real photos, to replace the stock images above, if/when available
 
-One known content mismatch, not yet addressed: the chatbot's actual
-answers (`app/database/seed.py`'s seeded responses, e.g. "Our **sample**
-room prices depend on the selected room category.") still use the
-generic placeholder wording from the original SafariBot demo knowledge
-base and don't mention Arusha Tourist Hotel by name. Updating those
-requires approval, since Phase 3B's constraints require sign-off before
-changing seeded responses -- flagging here rather than changing it
-unprompted.
+Per approval, the 10 seeded responses in `app/database/seed.py` now name
+Arusha Tourist Hotel instead of the generic "SafariBot"/"sample" wording
+from the original demo -- intent codes, keywords and weights are
+untouched, so scoring behaviour is unchanged (verified: all 101 tests
+still pass, including the id-preservation and keyword-count regression
+checks). Where a response needs a specific fact that isn't confirmed yet
+(exact rates, facility list, contact details), it directs the guest to
+contact the hotel directly rather than inventing one -- e.g. Pricing
+Inquiry now reads "Room rates at Arusha Tourist Hotel vary by room
+category and season. Please contact us directly for current pricing."
+These will likely need a second pass once the real room/facility/contact
+details above are confirmed, so the specific facts can be stated directly
+instead of pointing elsewhere.

@@ -7,7 +7,7 @@ import time
 import pytest
 
 from app.config import MAX_MESSAGE_LENGTH
-from app.database.seed import seed_knowledge_base
+from app.database.seed import KNOWLEDGE_BASE, seed_knowledge_base
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -42,12 +42,10 @@ def test_message_matching_almost_every_intent_resolves_decisively(client):
         "Hello hotel price booking destination swimming pool airport "
         "taxi payment contact goodbye"
     )
+    expected = next(entry["response"] for entry in KNOWLEDGE_BASE if entry["code"] == "INT07")
     response = client.post("/chat", json={"message": message})
     assert response.status_code == 200
-    assert (
-        response.json()["response"]
-        == "We provide information about airport transfer arrangements."
-    )
+    assert response.json()["response"] == expected
 
 
 def test_chat_responds_quickly(client):

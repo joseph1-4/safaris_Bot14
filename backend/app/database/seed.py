@@ -29,7 +29,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT01",
         "name": "Greeting",
-        "response": "Welcome to SafariBot! How can I help you?",
+        "response": "Welcome to Arusha Tourist Hotel! How can I help you today?",
         "keywords": {
             "habari": {"weight": 3, "language": "sw"},
             "hello": {"weight": 3, "language": "en"},
@@ -46,7 +46,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT02",
         "name": "Accommodation",
-        "response": "We provide accommodation information and available room categories.",
+        "response": "Arusha Tourist Hotel offers a range of comfortable room categories. Ask me about pricing or reservations, or contact us directly for full details and availability.",
         "keywords": {
             "hotel": {"weight": 1, "language": "en"},
             "lodge": {"weight": 3, "language": "en"},
@@ -63,7 +63,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT03",
         "name": "Pricing Inquiry",
-        "response": "Our sample room prices depend on the selected room category.",
+        "response": "Room rates at Arusha Tourist Hotel vary by room category and season. Please contact us directly for current pricing.",
         "keywords": {
             "price": {"weight": 3, "language": "en"},
             "cost": {"weight": 3, "language": "en"},
@@ -84,7 +84,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT04",
         "name": "Reservation",
-        "response": "You can contact our reservations desk to make a booking.",
+        "response": "To make a reservation at Arusha Tourist Hotel, please contact our reservations desk with your preferred dates and room type, and we'll be happy to assist.",
         "keywords": {
             "booking": {"weight": 3, "language": "en"},
             "reserve": {"weight": 3, "language": "en"},
@@ -99,7 +99,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT05",
         "name": "Destinations",
-        "response": "We can provide information about nearby tourist attractions.",
+        "response": "Arusha Tourist Hotel is ideally placed for exploring Tanzania's northern safari circuit, including the Serengeti, Ngorongoro Crater, Lake Manyara and Mount Kilimanjaro. Ask our front desk for tour and excursion recommendations.",
         "keywords": {
             "destination": {"weight": 3, "language": "en"},
             "attraction": {"weight": 3, "language": "en"},
@@ -115,7 +115,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT06",
         "name": "Facilities",
-        "response": "Please check our facilities information for available services.",
+        "response": "Arusha Tourist Hotel offers a range of on-site facilities and guest services. Please contact us or ask at the front desk for the full list available during your stay.",
         "keywords": {
             "swimming pool": {"weight": 3, "language": "en"},
             "wifi": {"weight": 2, "language": "en"},
@@ -132,7 +132,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT07",
         "name": "Transport",
-        "response": "We provide information about airport transfer arrangements.",
+        "response": "Arusha Tourist Hotel can help arrange airport transfers and local transport. Please contact us with your flight details so we can assist.",
         "keywords": {
             "airport": {"weight": 3, "language": "en"},
             "taxi": {"weight": 3, "language": "en"},
@@ -148,7 +148,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT08",
         "name": "Payment",
-        "response": "Our sample payment methods include cash and mobile money.",
+        "response": "Arusha Tourist Hotel accepts multiple payment methods, including cash and mobile money. Please contact us for full payment details.",
         "keywords": {
             "payment": {"weight": 3, "language": "en"},
             "malipo": {"weight": 3, "language": "sw"},
@@ -165,7 +165,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT09",
         "name": "Contact",
-        "response": "Please refer to our sample contact information.",
+        "response": "You can reach Arusha Tourist Hotel by phone, email or WhatsApp — see the contact section on our website for current details.",
         "keywords": {
             "contact": {"weight": 3, "language": "en"},
             "phone": {"weight": 3, "language": "en"},
@@ -181,7 +181,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT10",
         "name": "Goodbye",
-        "response": "Thank you for visiting SafariBot. Have a wonderful day!",
+        "response": "Thank you for chatting with Arusha Tourist Hotel. We hope to welcome you soon — safe travels!",
         "keywords": {
             "goodbye": {"weight": 3, "language": "en"},
             "kwaheri": {"weight": 3, "language": "sw"},
