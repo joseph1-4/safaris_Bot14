@@ -196,30 +196,30 @@ the northern-safari-circuit gateway) rather than asserting specific,
 unconfirmed facts about the property itself (ratings, exact amenities,
 room counts).
 
-Per approval, room photos are now real stock images rather than blank
-placeholder boxes -- each one carries a visible "Illustrative photo — not
-the actual property" label so it's never mistaken for an actual photo of
-the hotel. **Room type, description, rate, facilities and contact details
-remain explicit, visually-marked placeholders** (`[bracketed TBC]` text)
--- not invented specifics presented as fact. These still need the real
-hotel's confirmed details before this can be called a finished public
-site:
-
-- Real room types, descriptions and rates
-- Real facilities list
-- Real contact details (phone, email, address)
-- Real photos, to replace the stock images above, if/when available
-
-Per approval, the 10 seeded responses in `app/database/seed.py` now name
-Arusha Tourist Hotel instead of the generic "SafariBot"/"sample" wording
-from the original demo -- intent codes, keywords and weights are
+Per approval, every room/facility/contact detail that was a bracketed
+`[TBC]` placeholder is now filled with **demo data** instead -- 3 sample
+room types with rates, a sample facilities list, and sample phone/email/
+WhatsApp/address (`+255 700 000 000`, `info@arushatouristhotel.example`,
+etc. -- the `.example` domain is IANA-reserved for exactly this, so it
+can never resolve to a real mailbox). None of it is asserted as the
+hotel's real information: a green "Demo" tag sits next to every such
+fact on the page, the top banner and footer both say the content is
+demo/sample, and room photos are real stock images (not blank boxes)
+each carrying an "Illustrative photo — not the actual property" label.
+The 10 seeded responses in `app/database/seed.py` were updated to match
+-- e.g. asking about price now gets "Demo rates: Garden View Room from
+$90/night..." instead of a generic deflection -- with the same "(demo)"
+labeling inline. Intent codes, keywords and weights are completely
 untouched, so scoring behaviour is unchanged (verified: all 101 tests
 still pass, including the id-preservation and keyword-count regression
-checks). Where a response needs a specific fact that isn't confirmed yet
-(exact rates, facility list, contact details), it directs the guest to
-contact the hotel directly rather than inventing one -- e.g. Pricing
-Inquiry now reads "Room rates at Arusha Tourist Hotel vary by room
-category and season. Please contact us directly for current pricing."
-These will likely need a second pass once the real room/facility/contact
-details above are confirmed, so the specific facts can be stated directly
-instead of pointing elsewhere.
+checks, and all 10 intents were live-tested through `/chat`).
+
+This makes the chatbot and page fully functional for demonstration, but
+it is still **not** real Arusha Tourist Hotel information. Before this
+can be called a finished public site, every demo value above needs
+replacing with the hotel's actual confirmed:
+
+- Room types, descriptions and rates
+- Facilities list
+- Contact details (phone, email, address)
+- Photos, to replace the stock images

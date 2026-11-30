@@ -46,7 +46,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT02",
         "name": "Accommodation",
-        "response": "Arusha Tourist Hotel offers a range of comfortable room categories. Ask me about pricing or reservations, or contact us directly for full details and availability.",
+        "response": "Arusha Tourist Hotel offers three room categories (demo): Garden View Room, Deluxe Double Room and Executive Suite, each with en-suite bathroom and complimentary Wi-Fi. Ask me about pricing or reservations for more details.",
         "keywords": {
             "hotel": {"weight": 1, "language": "en"},
             "lodge": {"weight": 3, "language": "en"},
@@ -63,7 +63,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT03",
         "name": "Pricing Inquiry",
-        "response": "Room rates at Arusha Tourist Hotel vary by room category and season. Please contact us directly for current pricing.",
+        "response": "Demo rates: Garden View Room from $90/night, Deluxe Double Room from $130/night, Executive Suite from $190/night. These are sample rates for this preview, not the hotel's published prices.",
         "keywords": {
             "price": {"weight": 3, "language": "en"},
             "cost": {"weight": 3, "language": "en"},
@@ -84,7 +84,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT04",
         "name": "Reservation",
-        "response": "To make a reservation at Arusha Tourist Hotel, please contact our reservations desk with your preferred dates and room type, and we'll be happy to assist.",
+        "response": "To reserve at Arusha Tourist Hotel, contact our reservations desk with your preferred dates, number of guests and room type (demo contacts: +255 700 000 000, info@arushatouristhotel.example). The front desk will confirm availability.",
         "keywords": {
             "booking": {"weight": 3, "language": "en"},
             "reserve": {"weight": 3, "language": "en"},
@@ -115,7 +115,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT06",
         "name": "Facilities",
-        "response": "Arusha Tourist Hotel offers a range of on-site facilities and guest services. Please contact us or ask at the front desk for the full list available during your stay.",
+        "response": "Demo facilities list: restaurant & bar, free Wi-Fi throughout, airport shuttle, conference room, garden terrace, 24-hour front desk, laundry service and free parking.",
         "keywords": {
             "swimming pool": {"weight": 3, "language": "en"},
             "wifi": {"weight": 2, "language": "en"},
@@ -132,7 +132,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT07",
         "name": "Transport",
-        "response": "Arusha Tourist Hotel can help arrange airport transfers and local transport. Please contact us with your flight details so we can assist.",
+        "response": "Arusha Tourist Hotel can arrange airport transfers and local transport (demo shuttle service). Share your flight details and we'll help arrange pick-up.",
         "keywords": {
             "airport": {"weight": 3, "language": "en"},
             "taxi": {"weight": 3, "language": "en"},
@@ -148,7 +148,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT08",
         "name": "Payment",
-        "response": "Arusha Tourist Hotel accepts multiple payment methods, including cash and mobile money. Please contact us for full payment details.",
+        "response": "Arusha Tourist Hotel accepts cash, major cards and mobile money (demo payment options). Ask at the front desk for the currently accepted methods.",
         "keywords": {
             "payment": {"weight": 3, "language": "en"},
             "malipo": {"weight": 3, "language": "sw"},
@@ -165,7 +165,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT09",
         "name": "Contact",
-        "response": "You can reach Arusha Tourist Hotel by phone, email or WhatsApp — see the contact section on our website for current details.",
+        "response": "Demo contact details: phone +255 700 000 000, WhatsApp +255 700 000 001, email info@arushatouristhotel.example, Serengeti Road, Arusha, Tanzania.",
         "keywords": {
             "contact": {"weight": 3, "language": "en"},
             "phone": {"weight": 3, "language": "en"},
