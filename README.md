@@ -190,17 +190,25 @@ AI concierge. No backend code changed in this phase -- `/chat`'s contract,
 validation, rate limiting and error handling are exactly as Phase 6 left
 them.
 
-**Everything about rooms, rates, facilities, photos and contact details on
-the page is an explicit, visually-marked placeholder** (an amber notice
-banner, `[bracketed TBC]` text, and striped "Photo pending" boxes instead
-of real or stock photography) -- not invented specifics presented as fact.
-These need the real hotel's confirmed details before this can be called a
-finished public site:
+An **About** section gives the page a clear, honest introduction, but it
+deliberately stays at a general, verifiable level (Arusha's location as
+the northern-safari-circuit gateway) rather than asserting specific,
+unconfirmed facts about the property itself (ratings, exact amenities,
+room counts).
+
+Per approval, room photos are now real stock images rather than blank
+placeholder boxes -- each one carries a visible "Illustrative photo — not
+the actual property" label so it's never mistaken for an actual photo of
+the hotel. **Room type, description, rate, facilities and contact details
+remain explicit, visually-marked placeholders** (`[bracketed TBC]` text)
+-- not invented specifics presented as fact. These still need the real
+hotel's confirmed details before this can be called a finished public
+site:
 
 - Real room types, descriptions and rates
 - Real facilities list
 - Real contact details (phone, email, address)
-- Real photos, or explicit sign-off to use clearly-labeled stock imagery
+- Real photos, to replace the stock images above, if/when available
 
 One known content mismatch, not yet addressed: the chatbot's actual
 answers (`app/database/seed.py`'s seeded responses, e.g. "Our **sample**
