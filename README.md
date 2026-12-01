@@ -246,3 +246,45 @@ documented "attractions" limitation in
 `tests/test_keyword_coverage_dataset.py` is now asserted as fixed rather
 than as a known gap. All 121 tests pass (up from 101), and the fix was
 verified live through both `/chat` directly and the browser widget.
+
+## Phase 8B status: QA and deployment-readiness pass
+
+A full QA pass (functional/language, API/security, frontend/accessibility/
+performance) found a small number of genuine, reviewed gaps; two vocabulary
+gaps and one frontend layout bug were fixed, each verified live before being
+recorded here. Everything below is a change that was actually made and
+re-verified, not a restatement of every finding from the QA pass.
+
+- **Two vocabulary gaps closed in `app/database/seed.py`**, each mirroring
+  an existing keyword's weight/intent placement rather than inventing a new
+  scoring rule: `"chumba"` (Kiswahili for "room", weight 1, INT03 — mirrors
+  "room") and the casual English greetings `"yo"` / `"sup"` (weight 3,
+  INT01 — mirrors "hi"/"hello"). Whole-token matching means neither
+  false-matches inside an unrelated word ("yoga", "soup"). Intent codes,
+  existing keyword weights and response text are unchanged. Keyword count:
+  98 → 101.
+- **Fixed: the chat widget was visible on every page load.**
+  `frontend/templates/index.html`'s `#chatWidget` div was missing the
+  `hidden` class it's served with, so first-time visitors saw the widget
+  overlapping the hero section until they manually closed it, even though
+  `chatbot.js`'s open/close logic was already correct. One-line markup fix
+  (`class="chat-widget hidden"`), confirmed live at desktop/tablet/mobile
+  widths: hero renders clean on load, and opening/closing the widget still
+  works via click and keyboard.
+- Two further frontend findings were confirmed real but **left unfixed** as
+  design/UX decisions rather than QA defaults: the brand colour `#2e8bc0`
+  fails WCAG AA contrast (3.77:1) as white-on-blue text in three places
+  (hero CTA, room price labels, user chat-bubble text), and `/chat`'s 422
+  (too-long), 429 (rate-limited) and 500/503 (server error) responses all
+  surface the same generic "couldn't reach the concierge" message in the
+  widget. Both are safe (no internals leaked) but worth a deliberate
+  decision before a public launch.
+
+Test coverage added: `test_phase8b2_language_qa.py` (conversational/
+mixed-language scenarios, scoring-aggregation and no-semantic-understanding
+checks), `test_vocabulary_gap_closure.py` (positive + false-positive guard
+for each addition above), and `test_phase8b3_api_security.py` (malformed
+JSON, `/health`, no-reflected-input, SQL-injection-style input, rate-limiter
+header-spoofing resistance, no CORS policy granted). All 150 tests pass (up
+from 121); nothing was committed or pushed as part of this QA pass pending
+review.

@@ -35,6 +35,13 @@ KNOWLEDGE_BASE = [
             "hello": {"weight": 3, "language": "en"},
             "mambo": {"weight": 3, "language": "sw"},
             "hi": {"weight": 3, "language": "en"},
+            # Phase 8B.2 gap closure: casual English greeting synonyms,
+            # weighted like "hi"/"hello" since each is a specific,
+            # unambiguous greeting word with no other meaning in this
+            # context (whole-token matching means "yo" can't match inside
+            # "yoga", nor "sup" inside "soup" -- see test_vocabulary_gap_closure.py).
+            "yo": {"weight": 3, "language": "en"},
+            "sup": {"weight": 3, "language": "en"},
             "good morning": {"weight": 2, "language": "en"},
             "good afternoon": {"weight": 2, "language": "en"},
             "good evening": {"weight": 2, "language": "en"},
@@ -71,6 +78,9 @@ KNOWLEDGE_BASE = [
             "bei": {"weight": 3, "language": "sw"},
             "gharama": {"weight": 3, "language": "sw"},
             "room": {"weight": 1, "language": "en"},
+            # Phase 8B.2 gap closure: the direct Kiswahili translation of
+            # "room", mirroring that keyword's own weight/intent placement.
+            "chumba": {"weight": 1, "language": "sw"},
             "rate": {"weight": 2, "language": "en"},
             "rates": {"weight": 2, "language": "en"},
             "tariff": {"weight": 2, "language": "en"},
