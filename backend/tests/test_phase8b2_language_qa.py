@@ -65,13 +65,23 @@ CONVERSATIONAL_AND_MIXED_DATASET = [
     ("Can I get your number, I want to visit?", None),
     # misspelling corrections verified end-to-end (not just unit-level).
     ("I want to make a bokking for next week", "INT04"),
-    ("Looking for acommodation near the airport", "INT07"),  # airport(3) > accommodation(2)
+    # Phase 8B.6 multi-intent: airport(3, INT07) is still the clear top
+    # score, but accommodation(2, INT02) is now a decisive secondary match
+    # (more than half of the top score, see decision_engine.SECONDARY_SCORE_RATIO)
+    # rather than incidental vocabulary overlap -- the guest is plausibly
+    # asking about both. Response is both intents' text, primary first.
+    ("Looking for acommodation near the airport", ("INT07", "INT02")),
 ]
 
 
 @pytest.mark.parametrize("message, expected_code", CONVERSATIONAL_AND_MIXED_DATASET)
 def test_conversational_and_mixed_language_scenarios(session, message, expected_code):  # noqa: F811
-    expected = FALLBACK_RESPONSE if expected_code is None else RESPONSE_BY_CODE[expected_code]
+    if expected_code is None:
+        expected = FALLBACK_RESPONSE
+    elif isinstance(expected_code, tuple):
+        expected = " ".join(RESPONSE_BY_CODE[code] for code in expected_code)
+    else:
+        expected = RESPONSE_BY_CODE[expected_code]
     assert _reply(session, message) == expected
 
 

@@ -55,8 +55,8 @@ body {
 }
 
 .nav-links a:hover {
-    color: #2e8bc0;
-    border-bottom-color: #2e8bc0;
+    color: #1e6f9f;
+    border-bottom-color: #1e6f9f;
 }
 
 .chat-icon-btn {
@@ -149,7 +149,7 @@ body {
 }
 
 .btn-primary {
-    background: #2e8bc0;
+    background: #1e6f9f;
     border: none;
     color: white;
     padding: 14px 34px;
@@ -163,7 +163,7 @@ body {
 }
 
 .btn-primary:hover {
-    background: #1e6f9f;
+    background: #0b3b5c;
     transform: translateY(-2px);
 }
 
@@ -254,7 +254,7 @@ body {
 
 .price {
     font-weight: 700;
-    color: #2e8bc0;
+    color: #1e6f9f;
     font-size: 1.1rem;
 }
 
@@ -377,7 +377,7 @@ body {
 }
 
 .message.user .bubble {
-    background: #2e8bc0;
+    background: #1e6f9f;
     color: white;
     border: none;
     border-radius: 18px 18px 4px 18px;

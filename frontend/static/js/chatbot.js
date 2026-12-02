@@ -53,10 +53,25 @@
             body: JSON.stringify({ message }),
         });
         if (!response.ok) {
-            throw new Error(`Request failed with status ${response.status}`);
+            const error = new Error(`Request failed with status ${response.status}`);
+            error.status = response.status;
+            throw error;
         }
         const data = await response.json();
         return data.response;
+    }
+
+    const GENERIC_ERROR_MESSAGE =
+        "Sorry, I couldn't reach the concierge just now. Please try again.";
+
+    function errorMessageFor(status) {
+        if (status === 422) {
+            return "That message couldn't be sent -- it may be too long (500 characters max) or empty. Please shorten it and try again.";
+        }
+        if (status === 429) {
+            return "You're sending messages a little fast. Please wait a moment and try again.";
+        }
+        return GENERIC_ERROR_MESSAGE;
     }
 
     async function sendUserMessage() {
@@ -75,7 +90,7 @@
             addMessage(reply, "bot");
         } catch (error) {
             typingIndicator.remove();
-            addMessage("Sorry, I couldn't reach the concierge just now. Please try again.", "bot");
+            addMessage(errorMessageFor(error.status), "bot");
         } finally {
             sendMsgBtn.disabled = false;
         }
