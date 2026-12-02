@@ -49,7 +49,9 @@ TEST_DATASET = [
     ("How do I get a taxi or shuttle to the airport?", {"INT07"}),
     ("Ninahitaji usafiri kwenda uwanja wa ndege", {"INT07"}),
     # --- mixed-language phrases ---
-    ("Bei ya room ni kiasi gani?", {"INT03"}),
+    # Phase 8B.7: "room" is now also an INT02 keyword (see seed.py), so this
+    # matches both Pricing (bei/kiasi gani) and Accommodation (room).
+    ("Bei ya room ni kiasi gani?", {"INT02", "INT03"}),
     ("Habari, bei gani kwa chumba?", {"INT01", "INT03"}),
     # --- misspellings corrected by normalize() ---
     ("I need accomodation for two nights", {"INT02"}),
@@ -57,7 +59,9 @@ TEST_DATASET = [
     ("Is there a resturant nearby?", {"INT06"}),
     # --- multi-intent ---
     ("How much is a swimming pool?", {"INT03", "INT06"}),
-    ("I want to book a room", {"INT03", "INT04"}),
+    # Phase 8B.7: "room" now also matches INT02, alongside INT03 (room) and
+    # INT04 (book/book a room).
+    ("I want to book a room", {"INT02", "INT03", "INT04"}),
     ("Can I book a taxi to the airport?", {"INT04", "INT07"}),
     ("Can you suggest places to visit near the lodge?", {"INT02", "INT05"}),
     # --- ambiguous (two intents legitimately share a word) ---

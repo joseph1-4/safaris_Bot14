@@ -43,9 +43,11 @@ CONVERSATIONAL_AND_MIXED_DATASET = [
     # casual Kiswahili closing -- only "asante" is seeded; "sawa"/"msaada" are
     # not, and asante alone is decisive (no competing intent).
     ("sawa, asante kwa msaada", "INT10"),
-    # natural phrasing, no exact seeded phrase, but individual keywords are
-    # present and decisive: room(1) + rate(2) = 3, nothing else matches.
-    ("Can I get a discount on the room rate?", "INT03"),
+    # natural phrasing, no exact seeded phrase: INT03 room(1)+rate(2)=3 is
+    # still the clear top score, but Phase 8B.7 also made "room" a weight-2
+    # INT02 keyword, decisive and within SECONDARY_SCORE_RATIO of 3 -- so
+    # this is now a blessed multi-intent reply, not INT03 alone.
+    ("Can I get a discount on the room rate?", ("INT03", "INT02")),
     # "breakfast"/"suite" aren't keywords; "price"(3) alone is decisive.
     ("Is breakfast included in the suite price?", "INT03"),
     # code-switched guest phrasing; "pool" alone isn't seeded (only the

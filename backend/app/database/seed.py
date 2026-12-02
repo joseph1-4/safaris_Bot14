@@ -65,6 +65,16 @@ KNOWLEDGE_BASE = [
             "resort": {"weight": 2, "language": "en"},
             "makazi": {"weight": 2, "language": "sw"},
             "nyumba ya wageni": {"weight": 2, "language": "sw"},
+            # Phase 8B.7, QA-review gap closure: "room" was only ever an
+            # INT03 (Pricing) keyword, so a bare "room"/"rooms" question
+            # resolved to room rates rather than accommodation info. Added
+            # here at the same "fairly specific" weight as this intent's
+            # other room-type words (not weight 3 -- it's still shared with
+            # INT03's own "room", just no longer *only* Pricing's). INT03's
+            # "room" (weight 1) is unchanged, so a message dominated by real
+            # pricing words (price/cost/how much) still resolves to Pricing
+            # alone -- see decision_engine.SECONDARY_SCORE_RATIO.
+            "room": {"weight": 2, "language": "en"},
         },
     },
     {

@@ -61,6 +61,8 @@
         return data.response;
     }
 
+    const MAX_MESSAGE_LENGTH = 500;
+
     const GENERIC_ERROR_MESSAGE =
         "Sorry, I couldn't reach the concierge just now. Please try again.";
 
@@ -81,6 +83,15 @@
         addMessage(text, "user");
         chatInput.value = "";
         chatInput.focus();
+
+        if (text.length > MAX_MESSAGE_LENGTH) {
+            // Caught client-side so an over-length message never depends on
+            // a network round trip to tell the guest what's wrong -- the
+            // input also has maxlength=500, this is the defensive fallback.
+            addMessage(errorMessageFor(422), "bot");
+            return;
+        }
+
         sendMsgBtn.disabled = true;
 
         const typingIndicator = addTypingIndicator();

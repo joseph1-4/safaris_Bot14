@@ -60,8 +60,8 @@ MULTI_INTENT_DATASET = [
     ("Is there a gym, and can I get a taxi?", ("INT07", "INT06")),
     # email(3) vs wifi(2) -- 2/3
     ("What's your email, and do you have Wi-Fi?", ("INT09", "INT06")),
-    # reserve(3) vs gym(2) -- 2/3
-    ("I want to reserve a room and check the gym", ("INT04", "INT06")),
+    # reserve(3) vs room(2, INT02 -- Phase 8B.7) vs gym(2) -- 2/3 each
+    ("I want to reserve a room and check the gym", ("INT04", "INT02", "INT06")),
     # book(2)+book a room(2)=4 vs taxi(3) -- 3/4, vs email(3) -- 3/4
     (
         "I want to book a room, arrange a taxi, and get your email",
