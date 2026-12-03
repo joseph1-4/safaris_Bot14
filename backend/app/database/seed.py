@@ -29,7 +29,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT01",
         "name": "Greeting",
-        "response": "Welcome to Arusha Tourist Hotel! How can I help you today?",
+        "response": "Karibu! Welcome to Arusha Tourist Hotel. How may I make your stay more enjoyable today?",
         "keywords": {
             "habari": {"weight": 3, "language": "sw"},
             "hello": {"weight": 3, "language": "en"},
@@ -53,7 +53,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT02",
         "name": "Accommodation",
-        "response": "Arusha Tourist Hotel offers three room categories: Garden View Room, Deluxe Double Room and Executive Suite, each with en-suite bathroom and complimentary Wi-Fi. Ask me about pricing or reservations for more details.",
+        "response": "We'd be delighted to help you find the right room. Arusha Tourist Hotel offers three categories: the Garden View Room, Deluxe Double Room and Executive Suite, each with an en-suite bathroom and complimentary Wi-Fi. I'm happy to share pricing or reservation details whenever you're ready.",
         "keywords": {
             "hotel": {"weight": 1, "language": "en"},
             "lodge": {"weight": 3, "language": "en"},
@@ -80,7 +80,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT03",
         "name": "Pricing Inquiry",
-        "response": "Our room rates are: Garden View Room from $90/night, Deluxe Double Room from $130/night, and Executive Suite from $190/night.",
+        "response": "Of course! Our room rates are: Garden View Room from $90/night, Deluxe Double Room from $130/night, and Executive Suite from $190/night. I'd be glad to help with the next step whenever you are.",
         "keywords": {
             "price": {"weight": 3, "language": "en"},
             "cost": {"weight": 3, "language": "en"},
@@ -104,7 +104,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT04",
         "name": "Reservation",
-        "response": "To reserve at Arusha Tourist Hotel, contact our reservations desk at +255 700 000 000 or info@arushatouristhotel.example with your preferred dates, number of guests and room type. Our front desk will confirm availability.",
+        "response": "Certainly! To reserve at Arusha Tourist Hotel, please contact our reservations desk at +255 700 000 000 or info@arushatouristhotel.example with your preferred dates, number of guests and room type, and our front desk will be happy to confirm availability.",
         "keywords": {
             "booking": {"weight": 3, "language": "en"},
             "reserve": {"weight": 3, "language": "en"},
@@ -119,7 +119,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT05",
         "name": "Destinations",
-        "response": "Arusha Tourist Hotel is ideally placed for exploring Tanzania's northern safari circuit, including the Serengeti, Ngorongoro Crater, Lake Manyara and Mount Kilimanjaro. Ask our front desk for tour and excursion recommendations.",
+        "response": "Arusha Tourist Hotel is wonderfully placed for exploring Tanzania's northern safari circuit, including the Serengeti, Ngorongoro Crater, Lake Manyara and Mount Kilimanjaro. Our front desk would be glad to recommend tours and excursions for your stay.",
         "keywords": {
             "destination": {"weight": 3, "language": "en"},
             "attraction": {"weight": 3, "language": "en"},
@@ -135,7 +135,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT06",
         "name": "Facilities",
-        "response": "Our facilities include a restaurant & bar, free Wi-Fi throughout, airport shuttle, a conference room, garden terrace, 24-hour front desk, laundry service and free parking.",
+        "response": "We want your stay to be as comfortable as possible. Our facilities include a restaurant & bar, free Wi-Fi throughout, airport shuttle, a conference room, garden terrace, 24-hour front desk, laundry service and free parking.",
         "keywords": {
             "swimming pool": {"weight": 3, "language": "en"},
             "wifi": {"weight": 2, "language": "en"},
@@ -152,7 +152,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT07",
         "name": "Transport",
-        "response": "Arusha Tourist Hotel can arrange airport transfers and local transport. Share your flight details and we'll help arrange pick-up.",
+        "response": "We'd be happy to help with your transport. Arusha Tourist Hotel can arrange airport transfers and local transport -- just share your flight details and we'll take care of your pick-up.",
         "keywords": {
             "airport": {"weight": 3, "language": "en"},
             "taxi": {"weight": 3, "language": "en"},
@@ -168,7 +168,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT08",
         "name": "Payment",
-        "response": "Arusha Tourist Hotel accepts cash, major cards and mobile money. Ask at the front desk for the currently accepted methods.",
+        "response": "Arusha Tourist Hotel accepts cash, major cards and mobile money, so please pay however is most convenient for you. Our front desk can confirm the currently accepted methods.",
         "keywords": {
             "payment": {"weight": 3, "language": "en"},
             "malipo": {"weight": 3, "language": "sw"},
@@ -185,7 +185,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT09",
         "name": "Contact",
-        "response": "You can reach us at +255 700 000 000, WhatsApp +255 700 000 001, or info@arushatouristhotel.example. We're located on Serengeti Road, Arusha, Tanzania.",
+        "response": "We'd love to hear from you! You can reach us at +255 700 000 000, WhatsApp +255 700 000 001, or info@arushatouristhotel.example. We're located on Serengeti Road, Arusha, Tanzania.",
         "keywords": {
             "contact": {"weight": 3, "language": "en"},
             "phone": {"weight": 3, "language": "en"},
@@ -201,7 +201,7 @@ KNOWLEDGE_BASE = [
     {
         "code": "INT10",
         "name": "Goodbye",
-        "response": "Thank you for chatting with Arusha Tourist Hotel. We hope to welcome you soon — safe travels!",
+        "response": "Asante sana -- thank you for chatting with Arusha Tourist Hotel. It's been a pleasure, and we hope to welcome you soon: safe travels!",
         "keywords": {
             "goodbye": {"weight": 3, "language": "en"},
             "kwaheri": {"weight": 3, "language": "sw"},

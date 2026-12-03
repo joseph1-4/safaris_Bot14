@@ -64,14 +64,14 @@
     const MAX_MESSAGE_LENGTH = 500;
 
     const GENERIC_ERROR_MESSAGE =
-        "Sorry, I couldn't reach the concierge just now. Please try again.";
+        "I'm sorry, I couldn't reach the concierge desk just now. Please try again in a moment.";
 
     function errorMessageFor(status) {
         if (status === 422) {
-            return "That message couldn't be sent -- it may be too long (500 characters max) or empty. Please shorten it and try again.";
+            return "I'm sorry, that message couldn't be sent -- it may be too long (500 characters max) or empty. Please shorten it and try again.";
         }
         if (status === 429) {
-            return "You're sending messages a little fast. Please wait a moment and try again.";
+            return "You're sending messages a little quickly for me to keep up! Please wait a moment and try again.";
         }
         return GENERIC_ERROR_MESSAGE;
     }

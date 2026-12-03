@@ -3,9 +3,9 @@ from collections import defaultdict
 from .intent_recognition import KeywordMatch
 
 FALLBACK_RESPONSE = (
-    "Sorry, I don't understand that question. Please ask me about "
-    "accommodation, room prices, reservations, destinations, facilities, "
-    "transport or payments."
+    "I'm sorry, I don't have that information just yet. I'm happy to help "
+    "with accommodation, room prices, reservations, destinations, "
+    "facilities, transport or payments -- please ask me about any of those."
 )
 
 # A matched keyword at this weight or above is specific enough to one

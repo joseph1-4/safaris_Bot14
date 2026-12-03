@@ -21,6 +21,7 @@ from app import config
 from app.database.models import Intent
 from app.database.seed import KNOWLEDGE_BASE, seed_knowledge_base
 from app.database.connection import SessionLocal
+from chatbot.decision_engine import FALLBACK_RESPONSE
 
 RESPONSE_TEXTS = {entry["response"] for entry in KNOWLEDGE_BASE}
 
@@ -65,7 +66,7 @@ def test_chat_response_never_reflects_raw_user_input(client):
     # 10 canned intent responses -- the guest's raw text is never echoed
     # back, so there is nothing for a script payload to be reflected into.
     assert "<script>" not in reply
-    assert reply in RESPONSE_TEXTS or "Sorry, I don't understand" in reply
+    assert reply in RESPONSE_TEXTS or reply == FALLBACK_RESPONSE
 
 
 # --- Security: SQL-injection-style input has no special path to the DB ---
